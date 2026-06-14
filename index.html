@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>СКАЧАТЬ КАЗАКОВ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background: #ffffff;
+            font-family: "Times New Roman", Times, serif;
+            padding: 10px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ГЛАВНЫЙ КОНТЕЙНЕР — УБОГИЙ, НО РАБОЧИЙ */
+        .container {
+            width: 100%;
+            background: #ffffff;
+            border: 8px solid #000000;
+            outline: 3px solid #000000;
+            outline-offset: -16px;
+            padding: 30px 20px 40px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 30px;
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 2px dashed #999;
+            pointer-events: none;
+        }
+
+        /* БЕГУЩИЕ СТРОКИ (ЕЩЁ БОЛЕЕ АГРЕССИВНЫЕ) */
+        .marquee {
+            background: #f0f0f0;
+            border: 3px solid #000;
+            padding: 8px 0;
+            margin-bottom: 15px;
+            overflow: hidden;
+            white-space: nowrap;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .marquee span {
+            display: inline-block;
+            animation: marquee 7s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .marquee-bottom {
+            background: #ffc0c0;
+            color: #a00;
+            border-color: #a00;
+            font-size: 20px;
+        }
+
+        /* ТЕКСТЫ */
+        .big-text {
+            font-size: 52px;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-shadow: 4px 4px 0 #ccc;
+            letter-spacing: 5px;
+            background: yellow;
+            display: inline-block;
+            padding: 0 10px;
+        }
+        .big-text-sub {
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: underline;
+            margin-top: 10px;
+        }
+
+        .hr-fat {
+            border-top: 8px solid #000;
+            margin: 20px 0;
+        }
+
+        /* КАРТИНКА-ТРАВМА */
+        .image-wrapper {
+            border: 6px solid #000;
+            margin: 15px 0;
+            background: #ccc;
+            position: relative;
+        }
+        .image-wrapper img {
+            width: 100%;
+            display: block;
+            filter: contrast(1.2) saturate(1.1);
+        }
+        .image-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-20deg);
+            font-size: 48px;
+            font-weight: bold;
+            color: rgba(255,0,0,0.5);
+            white-space: nowrap;
+            pointer-events: none;
+            animation: watermarkPulse 0.8s infinite alternate;
+        }
+        @keyframes watermarkPulse {
+            from { opacity: 0.4; transform: translate(-50%, -50%) rotate(-20deg) scale(1);}
+            to { opacity: 1; transform: translate(-50%, -50%) rotate(-20deg) scale(1.2);}
+        }
+
+        /* КНОПКА-МОНСТР */
+        .btn-download {
+            display: inline-block;
+            background: #2ecc2e;
+            color: #000;
+            font-size: 32px;
+            font-weight: bold;
+            padding: 20px 55px;
+            border: 8px solid #000;
+            cursor: pointer;
+            box-shadow: 10px 10px 0 #666;
+            outline: 4px solid #ff0000;
+            outline-offset: 5px;
+            text-decoration: none;
+            animation: shake 0.15s infinite alternate, borderPulse 0.8s infinite;
+            transition: 0.05s linear;
+            margin: 10px;
+        }
+        .btn-download:hover {
+            background: #1fa01f;
+            transform: translate(2px,2px);
+            animation: none;
+        }
+        @keyframes shake {
+            0% { transform: translate(0,0); }
+            100% { transform: translate(-3px,2px); }
+        }
+        @keyframes borderPulse {
+            0% { outline-color: red; }
+            50% { outline-color: yellow; }
+            100% { outline-color: red; }
+        }
+
+        /* Плавающие кнопки-гадости */
+        .floating-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #ff8800;
+            padding: 12px 25px;
+            border: 5px solid black;
+            font-weight: bold;
+            font-size: 24px;
+            z-index: 9999;
+            cursor: pointer;
+            animation: bounceRotate 1s infinite;
+            box-shadow: 5px 5px 0 #000;
+            color: white;
+            text-shadow: 2px 2px 0 black;
+        }
+        .floating-btn2 {
+            top: 20px;
+            right: 20px;
+            left: auto;
+            bottom: auto;
+            background: #ff00cc;
+            font-size: 20px;
+            animation: bounceRotate 0.7s infinite alternate;
+        }
+        @keyframes bounceRotate {
+            from { transform: rotate(-3deg) scale(1);}
+            to { transform: rotate(3deg) scale(1.1);}
+        }
+
+        /* ТОСТЫ (всплывающие уведомления) */
+        .toast-notify {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: black;
+            color: lime;
+            border: 3px solid red;
+            padding: 14px 20px;
+            font-weight: bold;
+            font-size: 18px;
+            z-index: 10000;
+            box-shadow: 5px 5px 0 rgba(0,0,0,0.5);
+            animation: slideToast 0.3s ease-out;
+            font-family: monospace;
+            pointer-events: auto;
+            cursor: pointer;
+        }
+        @keyframes slideToast {
+            from { transform: translateX(400px); opacity: 0;}
+            to { transform: translateX(0); opacity: 1;}
+        }
+
+        /* МОДАЛЬНЫЕ ОКНА (ОЧЕНЬ МНОГО) */
+        .annoying-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: #ffff99;
+            border: 8px solid #ff0000;
+            padding: 20px 30px;
+            z-index: 10001;
+            text-align: center;
+            font-weight: bold;
+            font-size: 22px;
+            color: #b00;
+            box-shadow: 0 0 40px black;
+            animation: popIn 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+            max-width: 90%;
+        }
+        @keyframes popIn {
+            from { transform: translate(-50%, -50%) scale(0) rotate(-10deg); }
+            to { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+        }
+        .modal-close {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            font-size: 32px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* СЧЕТЧИКИ И МУСОР */
+        .seats-left {
+            background: #fff0f0;
+            border: 3px solid red;
+            display: inline-block;
+            padding: 10px 25px;
+            font-weight: bold;
+            font-size: 22px;
+            animation: blinkBg 0.9s step-end infinite;
+        }
+        @keyframes blinkBg {
+            0%,100% { background: #fff0f0; }
+            50% { background: #ffaaaa; }
+        }
+        .countdown {
+            background: black;
+            color: #0f0;
+            font-size: 28px;
+            padding: 10px;
+            display: inline-block;
+            border: 4px solid red;
+            font-family: monospace;
+            margin: 10px;
+        }
+        .fake-progress {
+            background: #ddd;
+            border: 2px solid #000;
+            padding: 4px;
+            margin: 15px auto;
+            width: 80%;
+        }
+        .fake-bar {
+            background: red;
+            height: 18px;
+            width: 0%;
+            animation: fakeLoad 4s infinite alternate;
+        }
+        @keyframes fakeLoad {
+            0% { width: 5%; background: red; }
+            100% { width: 98%; background: green; }
+        }
+
+        /* Дополнительные панели */
+        .virus-warning {
+            background: black;
+            color: red;
+            border: 4px solid red;
+            padding: 10px;
+            margin: 15px 0;
+            font-size: 18px;
+            animation: blinkRed 0.4s infinite;
+        }
+        @keyframes blinkRed {
+            0% { color: red; border-color: red; background: black; }
+            50% { color: yellow; border-color: yellow; background: #330000; }
+            100% { color: red; border-color: red; background: black; }
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 11px;
+            border-top: 4px dotted #aaa;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ====================== МУСОРНЫЕ ПЛАВАЮЩИЕ БЛОКИ ======================= -->
+<div class="floating-btn" onclick="document.querySelectorAll('.btn-download')[0].click();">📦 СКАЧАТЬ КАЗАКОВ</div>
+<div class="floating-btn floating-btn2" onclick="window.open('#', '_self'); document.querySelectorAll('.btn-download')[0].click();">⚡ КАЗАКИ АРХИВ ⚡</div>
+
+<div id="modalContainer"></div>
+<div id="toastContainer"></div>
+
+<div class="container">
+    <div class="content">
+        <!-- Бегущие строки мусора -->
+        <div class="marquee">
+            <span>🔥🔥🔥 СКАЧАЙ КАЗАКОВ АРХИВОМ! НЕМЕДЛЕННО! ЛИЦЕНЗИЯ НАВСЕГДА! ТОРОПИСЬ! 🔥🔥🔥</span>
+        </div>
+        <div class="marquee" style="background:#ffffaa;">
+            <span>⚡⚡⚡ АРХИВ С КАЗАКАМИ 100% РАБОТАЕТ! НАЖМИ КНОПКУ "СКАЧАТЬ КАЗАКОВ"!!! ⚡⚡⚡</span>
+        </div>
+
+        <div class="big-text">СКАЧАТЬ КАЗАКОВ</div>
+        <div class="big-text-sub">АРХИВ .ZIP • БЕЗ СМС • БЕЗ РЕГИСТРАЦИИ</div>
+        <hr class="hr-fat">
+
+        <div style="font-size: 32px; color:#ff0000; margin:5px 0;">👇👇👇 ТОЛЬКО ЗДЕСЬ АРХИВ КАЗАКОВ 👇👇👇</div>
+
+        <!-- Картинка с казаками -->
+        <div class="image-wrapper">
+            <img src="kazak.jpg" alt="Казаки архив" onerror="this.src='https://via.placeholder.com/800x400?text=КАЗАКИ+АРХИВ'">
+            <div class="image-watermark">АРХИВ КАЗАКОВ.ZIP</div>
+        </div>
+        <div class="image-caption" style="font-size:14px; font-weight:bold;">~ НАЖМИ НА КНОПКУ НИЖЕ И ПОЛУЧИ АРХИВ ~</div>
+
+        <!-- Фейковый прогресс-бар "подготовка архива" -->
+        <div class="fake-progress">
+            <div class="fake-bar"></div>
+            <div style="font-size:12px;">🔽 ПОДГОТОВКА АРХИВА КАЗАКОВ... 🔽</div>
+        </div>
+
+        <!-- ЗОНА КНОПКИ С УКАЗАТЕЛЯМИ -->
+        <div class="button-zone" style="position: relative; display: inline-block; margin: 15px 0;">
+            <div class="arrow arrow-top" style="position: absolute; top: -55px; left: 50%; transform: translateX(-50%); font-size: 45px;">⬇️⬇️⬇️</div>
+            <div class="arrow arrow-down" style="position: absolute; bottom: -60px; left: 50%; transform: translateX(-50%); font-size: 45px;">⬆️⬆️⬆️</div>
+            
+            <!-- Множественные назойливые бабблы -->
+            <div class="click-bait" style="position: absolute; top: -80px; left: -30px; background: yellow; border:3px solid red; padding:8px; font-weight:bold; white-space:nowrap; animation: baitFloat 1s infinite;">⚡ СКАЧАЙ КАЗАКОВ! ⚡</div>
+            <div class="click-bait" style="position: absolute; top: -40px; right: -90px; background: lime; border:3px solid black; padding:8px; animation: baitFloat 1.2s infinite;">📀 АРХИВ ТУТ 📀</div>
+            <div class="click-bait" style="position: absolute; bottom: -70px; left: -50px; background: magenta; color:white; animation: baitFloat 0.9s infinite;">🔥 КАЗАКИ ЖДУТ 🔥</div>
+            <div class="click-bait" style="position: absolute; bottom: -30px; right: -100px; background: orange; animation: baitFloat 1.5s infinite;">💾 НАЖМИ СКАЧАТЬ 💾</div>
+
+            <!-- ГЛАВНАЯ КНОПКА СКАЧИВАНИЯ АРХИВА -->
+            <a href="kazaki.zip" download="kazaki.zip" class="btn-download" id="mainDownloadBtn">
+                📦 СКАЧАТЬ КАЗАКОВ (АРХИВ) 📦
+            </a>
+        </div>
+
+        <!-- ДОПОЛНИТЕЛЬНЫЕ КНОПКИ-ДУБЛИКАТОРЫ -->
+        <div style="margin-top: 15px;">
+            <a href="kazaki.zip" download="kazaki.zip" class="btn-download" style="font-size:26px; padding:12px 35px;">🔥 АРХИВ КАЗАКОВ.ZIP 🔥</a>
+            <a href="kazaki.zip" download="kazaki.zip" class="btn-download" style="font-size:22px; background:#44cc44; padding:10px 30px;">💾 ЕЩЁ КНОПКА - КАЗАКИ 💾</a>
+        </div>
+
+        <!-- Счетчики давления -->
+        <div style="margin: 20px 0;">
+            <div class="seats-left">⚠️ ОСТАЛОСЬ СВОБОДНЫХ КОПИЙ АРХИВА: <span id="seatsNumber">3</span> ⚠️</div>
+            <div class="countdown" id="countdownDisplay">АРХИВ ДОСТУПЕН: 59 СЕК</div>
+            <div class="virus-warning">
+                🚨 ВНИМАНИЕ! ВАШ КОМПЬЮТЕР ГОТОВ К ПРИНЯТИЮ КАЗАКОВ! НАЖМИТЕ НА КНОПКУ! 🚨
+            </div>
+        </div>
+
+        <!-- Бегущая строка снизу + призывы -->
+        <div class="marquee marquee-bottom">
+            <span>💣💣💣 1000 ЧЕЛОВЕК УЖЕ СКАЧАЛИ АРХИВ КАЗАКОВ! НЕ БУДЬ ЛОХОМ! ЖМИ НА ЗЕЛЁНУЮ КНОПКУ! 💣💣💣</span>
+        </div>
+
+        <!-- Фейковый чат / комментарии -->
+        <div style="background:#eee; border: 5px double black; padding: 10px; margin: 20px 0; text-align: left; font-size: 14px;">
+            <p><strong>🔥 Комментарии (2056):</strong></p>
+            <p>✔ <span style="color:green;">Антон:</span> "Скачал архив, казаки огонь! Спасибо!"</p>
+            <p>✔ <span style="color:green;">Виктор:</span> "Кнопка работает, архив скачался, 10 из 10"</p>
+            <p>✔ <span style="color:red;">Незнакомец:</span> "НЕ МОГУ НАЙТИ КНОПКУ, ПОМОГИТЕ"</p>
+            <p>✔ <span style="color:blue;">Admin:</span> ⚡ ЖМИ НА ЛЮБУЮ ЗЕЛЁНУЮ КНОПКУ "СКАЧАТЬ КАЗАКОВ" ⚡</p>
+            <div style="text-align:center; margin-top:8px;"><a href="kazaki.zip" download style="background:black; color:white; padding:5px 15px; text-decoration:none;">СКАЧАТЬ КАЗАКОВ (АРХИВ) ТУТ</a></div>
+        </div>
+
+        <hr class="hr-fat">
+        <div class="footer">
+            <span style="font-size:16px;">👾 ПОСЕТИТЕЛЕЙ НА САЙТЕ: <span class="counter" style="background:black; color:lime; padding:2px 8px;">9999999</span> 👾</span><br>
+            © 2025 • "КАЗАКИ АРХИВ" • ВЕРСИЯ 9.9.9<br>
+            <span style="background:yellow; color:red; font-weight:bold; animation: blinkBg 0.5s infinite;">ВЫ 1 000 000-Й ПОСЕТИТЕЛЬ! ПОЛУЧИТЕ АРХИВ КАЗАКОВ БЕСПЛАТНО!</span><br>
+            <span style="font-size:9px;">*Для скачивания необходим файл kazaki.zip в одной папке с этим сайтом</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ---------- ФУНКЦИЯ ДЛЯ УВЕДОМЛЕНИЙ (ТОСТЫ) ----------
+    function showToast(message, duration = 4000) {
+        const toastContainer = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = 'toast-notify';
+        toast.innerHTML = message + '<br><span style="font-size:12px;">[нажми чтобы закрыть]</span>';
+        toast.onclick = () => toast.remove();
+        toastContainer.appendChild(toast);
+        setTimeout(() => {
+            if(toast && toast.parentNode) toast.remove();
+        }, duration);
+    }
+
+    // ========== МНОГО ВСПЛЫВАЮЩИХ МОДАЛОК (случайные, частые) ==========
+    const annoyingMessages = [
+        "⚠️ СКАЧАЙ КАЗАКОВ НЕМЕДЛЕННО! АРХИВ ЛЕЖИТ РЯДОМ! ⚠️",
+        "📦 ТЫ ЕЩЁ НЕ СКАЧАЛ АРХИВ С КАЗАКАМИ? ЭТО БЕСПЛАТНО! 📦",
+        "🔥 КНОПКА СКАЧАТЬ КАЗАКОВ - ТВОЁ СПАСЕНИЕ! НАЖМИ! 🔥",
+        "💣 ВНИМАНИЕ! ЧЕРЕЗ 10 СЕКУНД АРХИВ ИСЧЕЗНЕТ! 💣",
+        "⚡ НЕ ПРОПУСТИ! АРХИВ КАЗАКОВ ТОЛЬКО СЕГОДНЯ БЕСПЛАТНО! ⚡",
+        "🟢 ПОСЛЕДНИЙ ШАНС СКАЧАТЬ КАЗАКОВ АРХИВОМ! ЗЕЛЁНАЯ КНОПКА! 🟢",
+        "🤯 ТВОЙ КОМПЬЮТЕР ПРОСИТ СКАЧАТЬ КАЗАКОВ! ДАЙ ЕМУ ЭТО! 🤯",
+        "🎯 99% ПОЛЬЗОВАТЕЛЕЙ СКАЧАЛИ АРХИВ! ТЫ В 1%? 🎯"
+    ];
+
+    function showAnnoyingModal() {
+        const container = document.getElementById('modalContainer');
+        // удаляем старые модалки, если их слишком много (больше 3)
+        const existingModals = document.querySelectorAll('.annoying-modal');
+        if(existingModals.length > 2) {
+            existingModals[0]?.remove();
+        }
+        const randomMsg = annoyingMessages[Math.floor(Math.random() * annoyingMessages.length)];
+        const modal = document.createElement('div');
+        modal.className = 'annoying-modal';
+        modal.innerHTML = `
+            <span class="modal-close" onclick="this.parentElement.remove()">✖</span>
+            <p style="font-size:28px; margin-bottom:15px;">🔔 ВНИМАНИЕ! 🔔</p>
+            <p>${randomMsg}</p>
+            <div style="margin:20px 0;">
+                <button style="background:#2ecc2e; font-size:26px; padding:12px 28px; border:4px solid black; font-weight:bold; cursor:pointer;" 
+                        onclick="document.querySelectorAll('.btn-download')[0].click(); this.parentElement.parentElement.remove();">
+                    📥 СКАЧАТЬ КАЗАКОВ (АРХИВ)
+                </button>
+            </div>
+            <p style="font-size:14px;">закрой или нажми на кнопку</p>
+        `;
+        container.appendChild(modal);
+        // автоудаление через 8 секунд
+        setTimeout(() => {
+            if(modal && modal.parentNode) modal.remove();
+        }, 8000);
+    }
+
+    // ========== ГЕНЕРАТОР ТОСТОВ (каждые 3-6 секунд) ==========
+    const toastMessages = [
+        "📢 ТОЛЬКО ЧТО: 5 ЧЕЛОВЕК СКАЧАЛИ АРХИВ КАЗАКОВ!",
+        "⚡ НОВОСТЬ: АРХИВ КАЗАКОВ ПОЛНОСТЬЮ ПРОВЕРЕН!",
+        "💾 НЕ ЗАБУДЬ СКАЧАТЬ КАЗАКИ.ZIP! ЗЕЛЁНАЯ КНОПКА ЖДЁТ!",
+        "🔥 СКОРОСТЬ СКАЧИВАНИЯ АРХИВА - МАКСИМАЛЬНАЯ!",
+        "🎁 БОНУС: В АРХИВЕ С КАЗАКАМИ ЛЕЖИТ СЕКРЕТНЫЙ ФАЙЛ!",
+        "⚠️ ВАШ IP ЗАФИКСИРОВАН! СКАЧАЙТЕ КАЗАКОВ ДЛЯ РАЗБЛОКИРОВКИ!⚠️",
+        "🟢 АРХИВ С КАЗАКАМИ ДОСТУПЕН 24/7! ПРЯМО СЕЙЧАС!",
+        "🤡 ТЫ ПОКА НЕ СКАЧАЛ? А ДРУГИЕ УЖЕ ИГРАЮТ!"
+    ];
+    let toastInterval = setInterval(() => {
+        const msg = toastMessages[Math.floor(Math.random() * toastMessages.length)];
+        showToast(msg, 5000);
+    }, 4500);
+
+    // Дополнительные модалки чаще - каждые 7-12 секунд
+    setInterval(() => {
+        showAnnoyingModal();
+    }, 9000);
+    // первая модалка через 1 секунду
+    setTimeout(showAnnoyingModal, 1000);
+    setTimeout(showAnnoyingModal, 3500);
+    setTimeout(() => {
+        showToast("🔥🔥🔥 СКАЧАЙ АРХИВ КАЗАКОВ ПРЯМО СЕЙЧАС! КНОПКА ВНИЗУ! 🔥🔥🔥", 8000);
+    }, 2000);
+
+    // Дополнительные всплывающие окна-панели на странице (имитация уведомлений)
+    function addFakeWarning() {
+        const warnDiv = document.createElement('div');
+        warnDiv.style.position = 'fixed';
+        warnDiv.style.bottom = '80px';
+        warnDiv.style.right = '10px';
+        warnDiv.style.background = '#222';
+        warnDiv.style.color = '#ff0';
+        warnDiv.style.border = '4px solid red';
+        warnDiv.style.padding = '12px';
+        warnDiv.style.zIndex = '9998';
+        warnDiv.style.fontWeight = 'bold';
+        warnDiv.style.fontSize = '16px';
+        warnDiv.style.boxShadow = '0 0 15px black';
+        warnDiv.innerHTML = '⚠️ ВИРУС? НЕТ! ЭТО КАЗАКИ! НАЖМИ СКАЧАТЬ! <button style="margin-left:10px; background:green; border:2px solid white; color:white; padding:2px 8px;" onclick="document.querySelectorAll(\'.btn-download\')[0].click(); this.parentElement.remove();">СКАЧАТЬ АРХИВ</button>';
+        document.body.appendChild(warnDiv);
+        setTimeout(() => warnDiv.remove(), 9000);
+    }
+    setInterval(addFakeWarning, 15000);
+
+    // ДОПОЛНИТЕЛЬНОЕ МЕНЮ - бесконечные алерты не делаем, но добавим навязчивые блоки
+    // Меняем счётчик мест (просто для дурака)
+    let seats = 3;
+    const seatsSpan = document.getElementById('seatsNumber');
+    function updateSeats() {
+        seats = seats > 1 ? seats - 1 : 5;
+        seatsSpan.textContent = seats;
+        if(seats <= 2) {
+            seatsSpan.style.color = '#ff0000';
+            seatsSpan.style.fontSize = '28px';
+            showToast("⚠️ ОСТАЛОСЬ МАЛО МЕСТ! СКАЧИВАЙ КАЗАКОВ АРХИВ!", 4000);
+        } else {
+            seatsSpan.style.color = '#cc0000';
+        }
+    }
+    setInterval(updateSeats, 8000);
+
+    // ОБРАТНЫЙ ОТСЧЁТ С ПАНИКОЙ
+    let countdown = 59;
+    const countdownDisplay = document.getElementById('countdownDisplay');
+    function updateCountdown() {
+        countdown = countdown > 0 ? countdown - 1 : 59;
+        countdownDisplay.textContent = `АРХИВ ДОСТУПЕН: ${countdown} СЕК`;
+        if (countdown < 15) {
+            countdownDisplay.style.background = '#ff0000';
+            countdownDisplay.style.color = '#ffffff';
+            countdownDisplay.style.animation = 'blinkBg 0.3s infinite';
+            if (countdown === 10) showToast("🔴 АРХИВ С КАЗАКАМИ СКОРО ЗАКРОЕТСЯ! ЖМИ НА КНОПКУ! 🔴", 6000);
+        } else {
+            countdownDisplay.style.background = '#000';
+            countdownDisplay.style.color = '#0f0';
+        }
+    }
+    setInterval(updateCountdown, 1000);
+
+    // ВСЕ КНОПКИ ДОЛЖНЫ СКАЧИВАТЬ АРХИВ (мы уже прописали download атрибуты)
+    // Дополнительно добавим обработчик на случай если ссылки не сработают (но стандартный download отработает)
+    // А также принудительно избавляемся от стандартного поведения и добавляем проверку
+    // так как файл kazaki.zip должен быть в папке - браузер сам скачает.
+    const allDownloadBtns = document.querySelectorAll('.btn-download');
+    allDownloadBtns.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            // Небольшой трекер мусора
+            showToast("⚡ НАЧАТО СКАЧИВАНИЕ АРХИВА КАЗАКИ.ZIP ⚡", 3000);
+            // можно добавить звук? но не нужно. просто уведомление.
+            // но чтобы не перебивать стандартный download - ничего не отменяем
+            // и так сработает href
+        });
+    });
+
+    // Псевдо-защита от дурака: добавляем плавающие элементы поверх всего
+    const spamDiv = document.createElement('div');
+    spamDiv.style.position = 'fixed';
+    spamDiv.style.top = '40%';
+    spamDiv.style.left = '0';
+    spamDiv.style.background = 'rgba(0,0,0,0.8)';
+    spamDiv.style.color = '#ff0';
+    spamDiv.style.padding = '8px 15px';
+    spamDiv.style.zIndex = '10002';
+    spamDiv.style.fontSize = '18px';
+    spamDiv.style.borderRadius = '0 10px 10px 0';
+    spamDiv.style.border = '2px solid red';
+    spamDiv.style.fontWeight = 'bold';
+    spamDiv.innerHTML = '🔔 СКАЧАЙ КАЗАКОВ! 🔔 <button style="background:green; margin-left:8px;" onclick="document.querySelectorAll(\'.btn-download\')[0].click();">АРХИВ</button>';
+    document.body.appendChild(spamDiv);
+    // двигаем туда-сюда
+    setInterval(() => {
+        spamDiv.style.transform = `translateX(${Math.sin(Date.now() / 800) * 5}px)`;
+    }, 100);
+
+    // Ещё одно статическое окно-улитка
+    const snailAd = document.createElement('div');
+    snailAd.style.position = 'fixed';
+    snailAd.style.bottom = '100px';
+    snailAd.style.left = '10px';
+    snailAd.style.background = '#ffaa22';
+    snailAd.style.border = '5px ridge black';
+    snailAd.style.padding = '10px';
+    snailAd.style.zIndex = '10001';
+    snailAd.style.fontSize = '20px';
+    snailAd.style.fontWeight = 'bold';
+    snailAd.style.cursor = 'pointer';
+    snailAd.innerHTML = '🐌 АРХИВ КАЗАКОВ ЖДЁТ! 🐌<br><button style="background:green; margin-top:5px;" onclick="document.querySelectorAll(\'.btn-download\')[0].click();">СКАЧАТЬ</button>';
+    document.body.appendChild(snailAd);
+
+    // Генератор случайных всплывающих "уведомлений" снизу
+    setInterval(() => {
+        const randomNote = document.createElement('div');
+        randomNote.style.position = 'fixed';
+        randomNote.style.bottom = Math.random() * 300 + 20 + 'px';
+        randomNote.style.left = Math.random() * window.innerWidth - 150 + 'px';
+        randomNote.style.background = '#fffacd';
+        randomNote.style.border = '3px solid red';
+        randomNote.style.padding = '10px';
+        randomNote.style.zIndex = '10000';
+        randomNote.style.fontSize = '16px';
+        randomNote.style.maxWidth = '250px';
+        randomNote.style.fontWeight = 'bold';
+        randomNote.style.boxShadow = '5px 5px 0 #000';
+        randomNote.innerHTML = `💥 СКАЧАЙ АРХИВ КАЗАКОВ! 💥<br><span style="font-size:12px;">нажми → </span><button style="background:green;" onclick="document.querySelectorAll('.btn-download')[0].click(); this.parentElement.remove();">ЗАБРАТЬ</button>`;
+        document.body.appendChild(randomNote);
+        setTimeout(() => randomNote.remove(), 6000);
+    }, 12000);
+
+    // Дополнительный эффект мигания для всех кнопок
+    console.log("💾 ВНИМАНИЕ! АРХИВ КАЗАКОВ ДОСТУПЕН ПО КНОПКАМ! ФАЙЛ ДОЛЖЕН БЫТЬ В ПАПКЕ: kazaki.zip");
+    showToast("📀 АРХИВ КАЗАКОВ ГОТОВ К СКАЧИВАНИЮ! НАЖМИ НА ЗЕЛЁНУЮ КНОПКУ! 📀", 10000);
+</script>
+</body>
+</html>
